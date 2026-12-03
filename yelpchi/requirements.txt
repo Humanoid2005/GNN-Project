@@ -1,0 +1,10 @@
+# Python 3.9+. Install everything (including pyg-lib) with:  bash install.sh
+# On Kaggle GPU notebooks torch, numpy, scipy and scikit-learn are already installed.
+torch>=2.0,<2.15     # PyG has no pyg-lib wheels for torch 2.15 yet
+torch-geometric>=2.4
+numba                # PyG's get_ppr (PPRGo's push algorithm) needs it
+numpy
+scipy                # reads YelpChi.mat
+scikit-learn         # ROC-AUC, AUPRC, macro-F1
+# pyg-lib (METIS for Cluster-GCN, neighbour sampling for GraphSAGE) is not on PyPI: its wheel must match the
+# installed torch / CUDA build, so install.sh fetches it from https://data.pyg.org/whl/ after the packages above.
