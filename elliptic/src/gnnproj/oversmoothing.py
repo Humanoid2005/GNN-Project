@@ -1,24 +1,15 @@
-"""Per-layer over-smoothing measures (MAD, Chen et al., AAAI 2020).
+"""Per-layer over-smoothing measures, on the nodes of the test timesteps.
 
-For each layer's node representations H (input features = layer 0), on the nodes of the
-test timesteps:
-    mad_neighbour   1 - mean cosine similarity over edges (connected pairs)
-    mad_global      1 - mean cosine over random node pairs from the same timestep
-                    (timesteps share no edges, so smoothing can only act within one)
-    mad_class       1 - mean cosine over random (illicit, licit) pairs of labelled test nodes
-    rel_norm        mean ||h|| relative to layer 0 (shows the residual stream growing)
-  Centred measures (MAD is uncentred: post-ReLU vectors are all non-negative, so their cosine
-  is high even without smoothing; these subtract the shared component first):
-    spread          E||h - mean_t(h)||^2 / E||h||^2, mean_t = mean of the node's timestep.
-                    Fraction of the representation that differs between nodes; 0 = collapse.
-    dirichlet       E_edges ||h_i - h_j||^2 / E_nodes ||h - mean_t(h)||^2 (Dirichlet energy
-                    normalised by the spread): how different neighbours are compared with
-                    random nodes; ~2 for unrelated neighbours, -> 0 when neighbours merge.
-    class_sep       ||mean(illicit) - mean(licit)|| / sqrt(mean within-class variance), on
-                    labelled test nodes (Fisher-style class separation).
-Over-smoothing = mad_global -> 0: every node ends up with the same direction. mad_class -> 0
-means the two classes are no longer separable. Pairs are drawn with a private generator so
-the training RNG stream (and hence the trained model) is unaffected.
+    mad_neighbour  1 - mean cosine similarity over edges (MAD, Chen et al., 2020)
+    mad_global     1 - mean cosine over random same-timestep node pairs
+    mad_class      1 - mean cosine over random (illicit, licit) pairs
+    rel_norm       mean ||h|| relative to the input features
+    spread         E||h - mean_t(h)||^2 / E||h||^2 (mean_t: mean of the node's timestep); 0 = collapse
+    dirichlet      edge Dirichlet energy divided by the spread; ~2 for unrelated neighbours, 0 when they merge
+    class_sep      ||mean(illicit) - mean(licit)|| / within-class std
+
+MAD alone misleads after ReLU (non-negative vectors have high cosine anyway), hence the centred
+measures. Pairs are drawn with a private generator, so training is unaffected.
 """
 
 from __future__ import annotations

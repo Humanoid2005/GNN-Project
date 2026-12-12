@@ -70,9 +70,8 @@ src/gnnproj/          the package
   analysis.py         robustness, permutation importance, integrated gradients, attention, GNNExplainer
   oversmoothing.py    per-layer over-smoothing measures (--layer_stats)
   run.py              entry point: python -m gnnproj.run ...
-jobs/*.txt            every experiment we ran, one gnnproj.run command per line (Kaggle job files)
-kaggle_jobs/          bundles the package into a Kaggle kernel, pushes it, fetches the outputs
-scripts/              tables and figures from fetched results; job generators; synthetic data
+jobs/*.txt            every experiment we ran, one set of gnnproj.run arguments per line
+scripts/              job runner, tables and figures from the runs, synthetic data
 results/analysis/     summary CSVs and figures (standard scaling at top level, final setup in quantile/)
 results/figures/      presentation charts
 ```
@@ -114,44 +113,42 @@ python -m gnnproj.run --model gatv2      --tag final $Q --dropout 0.3 --lr 0.005
     --epochs 1000 --patience 100 --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
 ```
 
-### On Kaggle
+### Every experiment
 
-All reported experiments ran on Kaggle (T4 GPU or CPU). The package is zipped into each kernel, so every
-kernel version records the exact code it ran.
+Each file in `jobs/` lists the exact runs behind one part of the results. `run_jobs.py` runs them and writes to
+`results/runs/<job>/`, where the analysis scripts look:
 
 ```bash
-python kaggle_jobs/kaggle_job.py push   jobs/elliptic_deep_gpu1.txt   # '# gpu: true|false' in the file
-python kaggle_jobs/kaggle_job.py status elliptic_deep_gpu1
-python kaggle_jobs/kaggle_job.py wait   elliptic_deep_gpu1            # poll, then fetch to results/kaggle/
+python scripts/run_jobs.py jobs/elliptic_deep_gpu1.txt
 ```
 
-Needs the Kaggle CLI and an API token in `~/.kaggle/`. The kernel owner is `$KAGGLE_USERNAME`.
+We ran them on Kaggle (T4 GPU or CPU).
 
 ## Experiment switches
 
 | Study | Flag |
 |---|---|
-| A1 no graph (identity adjacency) | `--graph identity` |
-| A2 constant / degree-only features | `--node_features constant` / `degree` |
-| A3 depth | `--num_layers N` (PPRGo: `alpha` in `--model_kwargs`) |
-| A4 degree-preserving edge shuffle within each timestep | `--graph shuffled` |
-| B1 local features only | `--features local` |
-| B2 edge direction | `--edge_direction undirected\|in\|out` |
-| B3 class weighting | `--class_weight true\|false` |
-| B4 fewer training timesteps | `--train_end 10` |
-| B5 feature scaling | `--feature_transform standard\|quantile` |
+| No graph (identity adjacency) | `--graph identity` |
+| Constant / degree-only features | `--node_features constant` / `degree` |
+| Depth | `--num_layers N` (PPRGo: `alpha` in `--model_kwargs`) |
+| Degree-preserving edge shuffle within each timestep | `--graph shuffled` |
+| Local features only | `--features local` |
+| Edge direction | `--edge_direction undirected\|in\|out` |
+| Class weighting | `--class_weight true\|false` |
+| Fewer training timesteps | `--train_end 10` |
+| Feature scaling | `--feature_transform standard\|quantile` |
 | Residual connections / LayerNorm | `--model_kwargs '{"skip":"res","norm":"layer"}'` (PPRGo: `"norm_layer"`) |
 | Over-smoothing measures per layer | `--layer_stats true` |
 | Robustness / explainability on the trained model | `--analysis robustness,importance,ig,attention,gnnexplainer` |
 | Graph perturbed for training and test | `--edge_drop 0.5`, `--edge_add 1.0` |
-| Retraining at each test step | `--train_end t-1 --test_start t --test_end t --early_stopping false` (`scripts/make_retrain_jobs.py`) |
-| Model-specific (C) | `--model_kwargs` (see each model's docstring) |
+| Retraining at each test step | `--train_end t-1 --test_start t --test_end t --early_stopping false` (see `jobs/*retrain*.txt`) |
+| Model-specific | `--model_kwargs` (see each model's docstring) |
 
 `skip` and `norm` default to off. In that state the models are exactly the ones used for the main results.
 
 ## Reproducing the tables and figures
 
-Each script reads the fetched runs in `results/kaggle/` and writes to `results/analysis/` (`quantile/` for the
+Each script reads the runs in `results/runs/` and writes to `results/analysis/` (`quantile/` for the
 final setup). Pass `--setup quantile` where a script supports it.
 
 | Output | Script |

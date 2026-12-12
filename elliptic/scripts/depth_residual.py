@@ -2,9 +2,9 @@
 
     python scripts/depth_residual.py
 
-Reads the fetched Kaggle runs
-    results/kaggle/elliptic_deep_*/        tags deep_ln_L{2,4,8,12}, deep_res_ln_L{4,8,12}
-    results/kaggle/elliptic_oversmooth_*/  tags os_deep_ln_L12, os_deep_res_ln_L12 (--layer_stats true)
+Reads the runs in results/runs
+    results/runs/elliptic_deep_*/        tags deep_ln_L{2,4,8,12}, deep_res_ln_L{4,8,12}
+    results/runs/elliptic_oversmooth_*/  tags os_deep_ln_L12, os_deep_res_ln_L12 (--layer_stats true)
 and the earlier depth runs without LayerNorm (results/analysis/quantile/ablations_<model>.csv).
 
 Writes to results/analysis/quantile/:
@@ -26,7 +26,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KAGGLE = os.path.join(ROOT, "results", "kaggle")
+RUNS = os.path.join(ROOT, "results", "runs")
 OUT = os.path.join(ROOT, "results", "analysis", "quantile")
 MODELS = {"mlp": "MLP", "pprgo": "PPRGo", "clustergcn": "Cluster-GCN", "graphsage": "GraphSAGE", "gatv2": "GATv2"}
 DEPTHS = (2, 4, 8, 12)
@@ -37,14 +37,14 @@ METRIC_KEYS = ("test_illicit_f1", "test_pr_auc", "val_illicit_f1", "test_pre_shu
 def summaries(job_glob: str) -> dict:
     """(model, tag) -> summary metrics, for every run under the matching job folders."""
     out = {}
-    for f in glob.glob(os.path.join(KAGGLE, job_glob, "**", "summary.json"), recursive=True):
+    for f in glob.glob(os.path.join(RUNS, job_glob, "**", "summary.json"), recursive=True):
         parts = f.split(os.sep)
         out[(parts[-2], parts[-3])] = json.load(open(f))["metrics"]
     return out
 
 
 def seed_results(tag: str, model: str) -> list[dict]:
-    pattern = os.path.join(KAGGLE, "elliptic_oversmooth_*", "results", "elliptic", tag, model, "seed*.json")
+    pattern = os.path.join(RUNS, "elliptic_oversmooth_*", "elliptic", tag, model, "seed*.json")
     return [json.load(open(f)) for f in sorted(glob.glob(pattern))]
 
 
@@ -145,7 +145,9 @@ def oversmoothing() -> None:
                 if c == 0:
                     ax.set_ylabel(ylabel)
                 ax.grid(alpha=0.3)
-        axs[0, c].set_title(name if model not in ("mlp", "pprgo") else f"{name} ({'no graph' if model == 'mlp' else 'MLP part'})")
+        axs[0, c].set_title(
+            name if model not in ("mlp", "pprgo") else f"{name} ({'no graph' if model == 'mlp' else 'MLP part'})"
+        )
         axs[0, c].legend(fontsize=7.5, frameon=False, loc="lower left")
         axs[-1, c].set_xlabel("layer (0 = input features)")
     for r in range(len(OS_METRICS)):

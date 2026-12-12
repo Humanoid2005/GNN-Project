@@ -1,4 +1,4 @@
-"""Charts for the Milestone 3 presentation (PNG, so they paste cleanly into Canva).
+"""Charts for the presentation and report (PNG).
 
 python scripts/slide_charts.py      ->  results/figures/*.png
 """

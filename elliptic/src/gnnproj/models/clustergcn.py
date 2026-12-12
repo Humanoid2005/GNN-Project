@@ -17,7 +17,7 @@ model_kwargs:
     norm                 "none" (default) | "layer": LayerNorm after each hidden layer
     diag_lambda          diagonal enhancement lambda (default 1.0)
     conv                 "clustergcn" (default: (A_hat + lambda diag) X W1 + X W2)
-                         | "gcn" (plain GCNConv, no separate self weight)        (ablation C)
+                         | "gcn" (plain GCNConv, no separate self weight)
 
 Inference runs on whole timesteps (exact, since timesteps are disconnected) or
 on the full graph for random partitions.
@@ -74,7 +74,6 @@ class ClusterGCN(BaseModel):
                 collect.append(x)
         return x
 
-    # -- preprocessing -------------------------------------------------------
     def prepare(self, data: Data, device: torch.device) -> None:
         n = data.num_nodes
         if self.partition == "timestep":
@@ -115,7 +114,6 @@ class ClusterGCN(BaseModel):
         ei, _ = subgraph(nodes, self.edge_index_cpu, relabel_nodes=True, num_nodes=self.n)
         return nodes.to(self.x.device), ei.to(self.x.device)
 
-    # -- training ------------------------------------------------------------
     def train_epoch(self, data, optimizer, loss_fn, device) -> float:
         self.train()
         order = self.train_clusters[torch.randperm(len(self.train_clusters))]
@@ -134,7 +132,6 @@ class ClusterGCN(BaseModel):
             count += int(mask.sum())
         return total / max(count, 1)
 
-    # -- inference -----------------------------------------------------------
     @torch.no_grad()
     def _full(self, return_hidden=False):
         return self(self.x, self.edge_index, return_hidden=return_hidden)

@@ -1,7 +1,5 @@
 # graphsage: final config + ablations (5 seeds each), part 2/2
 # tuned base: --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false model_kwargs={"fanout":[25,10],"batch_size":4096}
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
 --model graphsage --tag final_tuned_threshold --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --tune_threshold true --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
 --model graphsage --tag abl_A2_constant_features --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --node_features constant --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
 --model graphsage --tag abl_A4_shuffled_edges --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --graph shuffled --model_kwargs '{"fanout":[25,10],"batch_size":4096}'

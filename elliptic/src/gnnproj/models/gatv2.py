@@ -1,16 +1,8 @@
-"""GATv2 (Brody et al., ICLR 2022): attention over neighbours, trained with the same
-neighbour sampler and exact k-hop inference as our GraphSAGE.
+"""GATv2 (Brody et al., ICLR 2022) with GraphSAGE's neighbour sampler and exact inference.
 
-Attention lets a node learn which neighbours to listen to. On Elliptic most illicit nodes
-have licit or unlabelled neighbours, so this tests whether *selective* aggregation does
-better than GraphSAGE's mean.
-
-model_kwargs (plus GraphSAGE's fanout / batch_size):
-    heads          attention heads in hidden layers (default 4; hidden must be divisible)
-    residual       add a linear skip of the node's own features (default True; GATv2's
-                   counterpart of GraphSAGE's root weight, which mattered a lot on Elliptic)
-    skip           "none" | "res" (inherited from GraphSAGE): identity residual between hidden
-                   layers, on top of the per-layer learned `residual` above
+model_kwargs (plus GraphSAGE's fanout / batch_size / skip / norm):
+    heads          attention heads in hidden layers (default 4; must divide hidden)
+    residual       learned linear skip of the node's own features (default True)
     attn_dropout   dropout on attention coefficients (default 0.0)
 """
 

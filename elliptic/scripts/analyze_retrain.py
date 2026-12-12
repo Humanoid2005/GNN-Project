@@ -54,8 +54,8 @@ SETTINGS = ("fixed", "fixed_1_34", "retrained")  # trained on 1-29 / on 1-34 / o
 
 
 def run_dirs(tag: str, model: str, class_weight: bool | None = None, transform: str | None = None) -> list[str]:
-    """Result folders for (tag, model) across all fetched Kaggle jobs and local runs."""
-    pattern_roots = glob.glob(os.path.join(ROOT, "results", "kaggle", "*", "results", "elliptic")) + [
+    """Result folders for (tag, model) across all runs in results/runs and local runs."""
+    pattern_roots = glob.glob(os.path.join(ROOT, "results", "runs", "*", "elliptic")) + [
         os.path.join(ROOT, "results", "elliptic")
     ]
     out = []

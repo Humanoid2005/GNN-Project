@@ -1,7 +1,5 @@
 # pprgo: final config + ablations (5 seeds each), part 5/5
 # tuned base: --hidden 128 --dropout 0.5 --lr 0.01 model_kwargs={"alpha":0.5,"topk":16}
-# datasets: ellipticco/elliptic-data-set
-# gpu: false
 --model pprgo --tag abl_A2_degree_features --seeds 0 1 2 3 4 --hidden 128 --dropout 0.5 --lr 0.01 --node_features degree --model_kwargs '{"alpha":0.5,"topk":16}'
 --model pprgo --tag abl_B3_no_class_weight --seeds 0 1 2 3 4 --hidden 128 --dropout 0.5 --lr 0.01 --class_weight false --model_kwargs '{"alpha":0.5,"topk":16}'
 --model pprgo --tag abl_A3_alpha_0.25 --seeds 0 1 2 3 4 --hidden 128 --dropout 0.5 --lr 0.01 --model_kwargs '{"alpha":0.25,"topk":16}'

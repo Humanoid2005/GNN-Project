@@ -1,28 +1,13 @@
-"""Post-training analyses on a trained model (Milestone 3: robustness and explainability).
+"""Post-training analyses (`--analysis all` or a comma list), on the labelled test nodes.
+Results go into each seed's JSON under "analysis".
 
-Enabled with `--analysis all` (or a comma list); results go into each seed's JSON under
-"analysis". Everything is measured on the labelled test nodes (35-49) of the model that
-was just trained on clean data.
-
-robustness    test-time perturbations, model trained on the clean graph:
-              - edge drop: remove a random share of edges (1.0 = no graph at test time)
-              - edge add: random edges inside a timestep (noise in the graph)
-              - camouflage: every illicit test node gets k edges to random licit nodes of its
-                timestep (an evader mixing with honest users) -> illicit recall
-              - framing: every licit test node gets k edges to random illicit nodes -> licit FPR
-              - feature noise: Gaussian noise in rank space (each feature mapped to a normal
-                through its training quantiles, noise added, mapped back), applied *before* the
-                model's own feature transform, so trees and neural nets get the same noise
-importance    permutation importance on the test period: each feature (and the local /
-              aggregated groups) shuffled across test-period nodes, drop in PR-AUC and F1.
-              Model-agnostic, so it compares RF with the neural models directly.
-ig            integrated gradients (32 steps, zero baseline = training mean) for a fixed sample
-              of illicit and licit test nodes, over the node's whole receptive field: how much of
-              the attribution sits on the node itself vs its neighbours (by neighbour label and
-              hop), and local vs aggregated features.
-attention     GATv2 only: attention on the self loop vs neighbours, and on illicit / licit /
-              unknown neighbours, compared with uniform attention.
-gnnexplainer  message-passing GNNs: GNNExplainer edge and feature masks for illicit test nodes.
+robustness    test-time perturbations of a model trained on the clean graph: edge drop / add,
+              camouflage (illicit nodes linked to licit ones), framing (licit linked to illicit),
+              and feature noise added in rank space before the model's own transform
+importance    permutation importance per feature and per feature group (PR-AUC and F1 drop)
+ig            integrated gradients over the receptive field: self vs neighbours, by label and hop
+attention     GATv2 only: attention on self / illicit / licit / unknown neighbours vs uniform
+gnnexplainer  GNNExplainer edge and feature masks for illicit test nodes
 
 analysis_kwargs: n_targets (per class, default 200), ig_steps (32), gnnexplainer_nodes (60),
 gnnexplainer_epochs (100), importance_repeats (1).
@@ -99,7 +84,6 @@ class Scorer:
         return _metrics(self.y, prob, self.ts, self.cfg.shutdown_step)
 
 
-# ---------------------------------------------------------------------------
 def feature_noise(sc: Scorer, base, seed: int) -> dict:
     data, cfg = sc.data, sc.cfg
     out = {"clean": sc.score(sc.probs())}
@@ -162,7 +146,6 @@ def importance(sc: Scorer, n_local: int, seed: int, repeats: int = 1) -> dict:
     return out
 
 
-# ---------------------------------------------------------------------------
 def _targets(data, n_per_class: int) -> torch.Tensor:
     """Fixed sample of labelled test nodes (same for every model and seed)."""
     rng = np.random.default_rng(0)
@@ -292,7 +275,6 @@ def integrated_gradients(model, data, device, n_local: int, n_per_class: int, st
     return out
 
 
-# ---------------------------------------------------------------------------
 @torch.no_grad()
 def gat_attention(model, data, device) -> dict:
     model.eval()
@@ -403,7 +385,6 @@ def gnn_explainer(model, data, device, n_local: int, n_nodes: int, epochs: int) 
     return {"rows": rows, "self_feature_mask": (feat / max(len(rows), 1)).tolist()}
 
 
-# ---------------------------------------------------------------------------
 def run_analysis(cfg, data, device, seed: int, model=None, clf=None) -> dict:
     which = ALL if cfg.analysis == "all" else tuple(a.strip() for a in cfg.analysis.split(","))
     kw = cfg.analysis_kwargs

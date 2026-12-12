@@ -1,6 +1,4 @@
 # graphsage: retraining experiment (train 1..t-1, test t), part 1/2
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
 --model graphsage --tag retrain_t35 --seeds 0 1 2 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --train_end 34 --val_start 34 --val_end 34 --test_start 35 --test_end 35 --early_stopping false --epochs 250 --eval_every 50 --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
 --model graphsage --tag retrain_t37 --seeds 0 1 2 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --train_end 36 --val_start 36 --val_end 36 --test_start 37 --test_end 37 --early_stopping false --epochs 250 --eval_every 50 --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
 --model graphsage --tag retrain_t39 --seeds 0 1 2 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --train_end 38 --val_start 38 --val_end 38 --test_start 39 --test_end 39 --early_stopping false --epochs 250 --eval_every 50 --model_kwargs '{"fanout":[25,10],"batch_size":4096}'

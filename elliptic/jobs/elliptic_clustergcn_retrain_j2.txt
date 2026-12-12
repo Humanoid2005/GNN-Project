@@ -1,6 +1,4 @@
 # clustergcn: retraining experiment (train 1..t-1, test t), part 2/2
-# datasets: ellipticco/elliptic-data-set
-# gpu: false
 --model clustergcn --tag retrain_t36 --seeds 0 1 2 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --train_end 35 --val_start 35 --val_end 35 --test_start 36 --test_end 36 --early_stopping false --epochs 170 --eval_every 50 --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4}'
 --model clustergcn --tag retrain_t38 --seeds 0 1 2 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --train_end 37 --val_start 37 --val_end 37 --test_start 38 --test_end 38 --early_stopping false --epochs 170 --eval_every 50 --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4}'
 --model clustergcn --tag retrain_t40 --seeds 0 1 2 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --train_end 39 --val_start 39 --val_end 39 --test_start 40 --test_end 40 --early_stopping false --epochs 170 --eval_every 50 --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4}'

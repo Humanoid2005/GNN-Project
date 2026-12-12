@@ -1,7 +1,5 @@
 # clustergcn: final config + ablations (5 seeds each), part 1/2
 # tuned base: --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false model_kwargs={"diag_lambda":0.0,"clusters_per_batch":4}
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
 --model clustergcn --tag final --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --save_embeddings true --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4}'
 --model clustergcn --tag abl_A1_identity_graph --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --graph identity --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4}'
 --model clustergcn --tag abl_A2_degree_features --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --node_features degree --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4}'

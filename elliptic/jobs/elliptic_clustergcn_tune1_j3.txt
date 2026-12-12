@@ -1,6 +1,4 @@
 # Cluster-GCN tuning stage 1 (structure), class_weight false (val + test both prefer it); selection on val 30-34 illicit F1
-# datasets: ellipticco/elliptic-data-set
-# gpu: false
 --model clustergcn --tag tune1_lam0.0_cpb4 --seeds 0 1 2 --epochs 1000 --patience 100 --class_weight false --save_preds false --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4}'
 --model clustergcn --tag tune1_lam0.1_cpb4 --seeds 0 1 2 --epochs 1000 --patience 100 --class_weight false --save_preds false --model_kwargs '{"diag_lambda":0.1,"clusters_per_batch":4}'
 --model clustergcn --tag tune1_lam1.0_cpb4 --seeds 0 1 2 --epochs 1000 --patience 100 --class_weight false --save_preds false --model_kwargs '{"diag_lambda":1.0,"clusters_per_batch":4}'

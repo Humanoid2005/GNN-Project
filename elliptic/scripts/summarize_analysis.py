@@ -24,9 +24,7 @@ MODELS = ["rf", "mlp", "pprgo", "clustergcn", "graphsage", "gatv2"]
 
 
 def seed_files(tag, model):
-    return sorted(
-        glob.glob(os.path.join(ROOT, "results", "kaggle", "*", "results", "elliptic", tag, model, "seed*.json"))
-    )
+    return sorted(glob.glob(os.path.join(ROOT, "results", "runs", "*", "elliptic", tag, model, "seed*.json")))
 
 
 def load_analysis(model):

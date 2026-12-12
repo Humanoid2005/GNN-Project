@@ -1,7 +1,5 @@
 # pprgo: final config + ablations (5 seeds each), part 2/5
 # tuned base: --hidden 128 --dropout 0.5 --lr 0.01 model_kwargs={"alpha":0.5,"topk":16}
-# datasets: ellipticco/elliptic-data-set
-# gpu: false
 --model pprgo --tag final_tuned_threshold --seeds 0 1 2 3 4 --hidden 128 --dropout 0.5 --lr 0.01 --tune_threshold true --model_kwargs '{"alpha":0.5,"topk":16}'
 --model pprgo --tag abl_B1_local_features --seeds 0 1 2 3 4 --hidden 128 --dropout 0.5 --lr 0.01 --features local --model_kwargs '{"alpha":0.5,"topk":16}'
 --model pprgo --tag abl_B4_train_1_20 --seeds 0 1 2 3 4 --hidden 128 --dropout 0.5 --lr 0.01 --train_end 20 --model_kwargs '{"alpha":0.5,"topk":16}'

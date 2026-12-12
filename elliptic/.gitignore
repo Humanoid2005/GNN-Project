@@ -9,8 +9,13 @@ data/
 
 # generated
 build/
-# raw per-run Kaggle outputs (~650 MB); summaries are in results/analysis
-results/kaggle/
+# raw per-run outputs (~650 MB); summaries are in results/analysis
+results/runs/
+
+# Kaggle submission helper and job-file generators (local use only)
+kaggle_jobs/
+scripts/make_ablation_jobs.py
+scripts/make_retrain_jobs.py
 # presentation deck (built in Canva); its charts are in results/figures
 results/slides/
 runs.csv

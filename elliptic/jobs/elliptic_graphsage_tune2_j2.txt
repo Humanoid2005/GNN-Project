@@ -1,6 +1,4 @@
 # GraphSAGE tuning stage 2 (hidden/dropout/lr; + larger batches, since 4096 was the edge of the stage-1 grid), fanout [25,10]; class_weight false; selection on val 30-34 illicit F1
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
 --model graphsage --tag tune2_h64_d0.3_lr0.005 --seeds 0 1 2 --epochs 1000 --patience 100 --class_weight false --save_preds false --hidden 64 --dropout 0.3 --lr 0.005 --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
 --model graphsage --tag tune2_h64_d0.5_lr0.005 --seeds 0 1 2 --epochs 1000 --patience 100 --class_weight false --save_preds false --hidden 64 --dropout 0.5 --lr 0.005 --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
 --model graphsage --tag tune2_h128_d0.3_lr0.005 --seeds 0 1 2 --epochs 1000 --patience 100 --class_weight false --save_preds false --hidden 128 --dropout 0.3 --lr 0.005 --model_kwargs '{"fanout":[25,10],"batch_size":4096}'

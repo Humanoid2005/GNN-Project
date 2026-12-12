@@ -1,6 +1,4 @@
-# depth x residual ablation (prof request): LayerNorm in ALL runs; skip=none vs res at 4/8/12 layers, plus 2-layer LN anchor. 5 seeds.
-# datasets: ellipticco/elliptic-data-set
-# gpu: false
+# depth x residual ablation: LayerNorm in ALL runs; skip=none vs res at 4/8/12 layers, plus 2-layer LN anchor. 5 seeds.
 --model pprgo --tag deep_ln_L12 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.5 --lr 0.01 --class_weight true --num_layers 12 --model_kwargs '{"alpha":0.5,"topk":16,"skip":"none","norm_layer":"layer"}'
 --model pprgo --tag deep_res_ln_L12 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.5 --lr 0.01 --class_weight true --num_layers 12 --model_kwargs '{"alpha":0.5,"topk":16,"skip":"res","norm_layer":"layer"}'
 --model pprgo --tag deep_ln_L2 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.5 --lr 0.01 --class_weight true --num_layers 2 --model_kwargs '{"alpha":0.5,"topk":16,"skip":"none","norm_layer":"layer"}'

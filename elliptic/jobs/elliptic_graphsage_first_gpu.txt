@@ -1,5 +1,3 @@
-# GraphSAGE first look (GPU, teammate account): timing, class weights on vs off (defaults: h128 d0.3 lr0.01, fanout [25,10], batch 1024)
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
+# GraphSAGE first look (GPU): timing, class weights on vs off (defaults: h128 d0.3 lr0.01, fanout [25,10], batch 1024)
 --model graphsage --tag sage_default_cw --seeds 0 1 2 --epochs 1000 --patience 100
 --model graphsage --tag sage_default_nocw --seeds 0 1 2 --epochs 1000 --patience 100 --class_weight false

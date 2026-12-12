@@ -1,6 +1,4 @@
 # mlp: retraining experiment 'retrain_win10' (train last 10 steps, test t), part 1/1
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
 --model mlp --tag retrain_win10_t35 --seeds 0 1 2 --feature_transform quantile --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --train_start 25 --train_end 34 --val_start 34 --val_end 34 --test_start 35 --test_end 35 --early_stopping false --epochs 450 --eval_every 50 --model_kwargs '{}'
 --model mlp --tag retrain_win10_t36 --seeds 0 1 2 --feature_transform quantile --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --train_start 26 --train_end 35 --val_start 35 --val_end 35 --test_start 36 --test_end 36 --early_stopping false --epochs 450 --eval_every 50 --model_kwargs '{}'
 --model mlp --tag retrain_win10_t37 --seeds 0 1 2 --feature_transform quantile --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --train_start 27 --train_end 36 --val_start 36 --val_end 36 --test_start 37 --test_end 37 --early_stopping false --epochs 450 --eval_every 50 --model_kwargs '{}'

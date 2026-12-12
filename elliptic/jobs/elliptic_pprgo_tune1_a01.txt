@@ -1,6 +1,4 @@
 # PPRGo tuning stage 1 (PPR params), alpha=0.1; selection on val illicit F1
-# datasets: ellipticco/elliptic-data-set
-# gpu: false
 --model pprgo --tag tune1_a0.1_k16 --seeds 0 1 2 --model_kwargs '{"alpha":0.1,"topk":16}'
 --model pprgo --tag tune1_a0.1_k32 --seeds 0 1 2 --model_kwargs '{"alpha":0.1,"topk":32}'
 --model pprgo --tag tune1_a0.1_k64 --seeds 0 1 2 --model_kwargs '{"alpha":0.1,"topk":64}'

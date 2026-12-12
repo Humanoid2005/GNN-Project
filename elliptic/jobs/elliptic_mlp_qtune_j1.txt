@@ -1,6 +1,4 @@
 # mlp: re-tuning on quantile-transformed features (hidden x dropout x lr x class weight; structure fixed from earlier tuning); select on val 30-34
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
 --model mlp --tag qtune_h64_d0.3_lr0.01_cwfalse --seeds 0 1 2 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --save_preds false --model_kwargs '{}'
 --model mlp --tag qtune_h64_d0.3_lr0.01_cwtrue --seeds 0 1 2 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight true --save_preds false --model_kwargs '{}'
 --model mlp --tag qtune_h64_d0.3_lr0.005_cwfalse --seeds 0 1 2 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --save_preds false --model_kwargs '{}'

@@ -14,15 +14,13 @@ model_kwargs:
     eps       push-algorithm tolerance (default 1e-4)
     topk      neighbours kept per node (default 32)
     norm      "row" (weights sum to 1, default) | "none"
-    weights   "ppr" (default) | "uniform" (same top-k, equal weights) | "self" (MLP only)   (ablation C)
-    skip      "none" (default) | "res": identity residuals inside the MLP (see base.check_skip)
-    norm_layer "none" (default) | "layer": LayerNorm inside the MLP (named so it does not
-              clash with `norm`, the PPR-weight normalisation above)
+    weights   "ppr" (default) | "uniform" (same top-k, equal weights) | "self" (MLP only)
+    skip      "none" (default) | "res": identity residuals inside the MLP
+    norm_layer "none" (default) | "layer": LayerNorm inside the MLP
     batch_size  0 = full batch over training nodes (default); >0 = mini-batches as in the paper
 
-PPR is computed only for labeled nodes, which are the only ones trained or
-scored; unlabeled nodes still shape those neighbourhoods. Other nodes fall
-back to their own MLP output.
+PPR is computed only for labelled nodes (the only ones trained or scored);
+other nodes use their own MLP output.
 """
 
 from __future__ import annotations
@@ -80,7 +78,6 @@ class PPRGo(BaseModel):
         self.weights = kw.get("weights", "ppr")
         self.batch_size = kw.get("batch_size", 0)
 
-    # -- preprocessing -------------------------------------------------------
     def prepare(self, data: Data, device: torch.device) -> None:
         n = data.num_nodes
         targets = torch.where(data.y >= 0)[0]
@@ -109,7 +106,6 @@ class PPRGo(BaseModel):
         self._train_uniq, self._train_inv = torch.unique(self.nbr[self.train_idx], return_inverse=True)
         self.info["train_neighbourhood_nodes"] = int(self._train_uniq.numel())
 
-    # -- forward ---------------------------------------------------------------
     def _logits(self, idx: torch.Tensor | None, full_h: torch.Tensor | None = None) -> torch.Tensor:
         """Logits for nodes `idx` (None = all nodes)."""
         nbr = self.nbr if idx is None else self.nbr[idx]

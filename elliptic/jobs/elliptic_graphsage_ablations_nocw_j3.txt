@@ -1,7 +1,5 @@
 # graphsage: final config + ablations (5 seeds each), part 3/3
 # tuned base: --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false model_kwargs={"fanout":[25,10],"batch_size":4096}
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
 --model graphsage --tag abl_A1_identity_graph --seeds 0 1 2 3 4 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --graph identity --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
 --model graphsage --tag abl_A4_shuffled_edges --seeds 0 1 2 3 4 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --graph shuffled --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
 --model graphsage --tag abl_B2_edges_out --seeds 0 1 2 3 4 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --edge_direction out --model_kwargs '{"fanout":[25,10],"batch_size":4096}'

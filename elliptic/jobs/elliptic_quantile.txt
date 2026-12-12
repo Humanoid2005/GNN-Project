@@ -1,6 +1,4 @@
 # Quantile-transformed features (rank -> normal) on the final configs; RF is a sanity check (trees are invariant to monotone transforms); 5 seeds
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
 --model rf --tag quantile --class_weight true --feature_transform quantile --seeds 0 1 2 3 4
 --model mlp --tag quantile --class_weight false --feature_transform quantile --seeds 0 1 2 3 4
 --model pprgo --tag quantile --feature_transform quantile --hidden 128 --dropout 0.5 --lr 0.01 --class_weight false --model_kwargs '{"alpha":0.5,"topk":16}' --seeds 0 1 2 3 4

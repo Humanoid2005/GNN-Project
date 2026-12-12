@@ -1,6 +1,4 @@
 # PPRGo alpha check on validation fold g3: train 1-24, validate 30-34 (only val metrics are meaningful)
-# datasets: ellipticco/elliptic-data-set
-# gpu: false
 --model pprgo --tag fold_g3_a0.1 --seeds 0 1 --train_end 24 --val_start 30 --val_end 34 --save_preds false --model_kwargs '{"alpha":0.1,"topk":32}'
 --model pprgo --tag fold_g3_a0.25 --seeds 0 1 --train_end 24 --val_start 30 --val_end 34 --save_preds false --model_kwargs '{"alpha":0.25,"topk":32}'
 --model pprgo --tag fold_g3_a0.5 --seeds 0 1 --train_end 24 --val_start 30 --val_end 34 --save_preds false --model_kwargs '{"alpha":0.5,"topk":32}'

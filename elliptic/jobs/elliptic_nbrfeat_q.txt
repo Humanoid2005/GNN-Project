@@ -1,6 +1,4 @@
 # Graph information for non-graph models: mean-of-neighbour features (1-2 hops) + shuffled control; RF on standard, MLP on quantile; 5 seeds
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
 --model rf --tag nbrfeat_1hop --class_weight true --neighbour_features 1 --seeds 0 1 2 3 4
 --model rf --tag nbrfeat_2hop --class_weight true --neighbour_features 2 --seeds 0 1 2 3 4
 --model rf --tag nbrfeat_1hop_shuffled --class_weight true --neighbour_features 1 --graph shuffled --seeds 0 1 2 3 4

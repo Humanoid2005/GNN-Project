@@ -5,8 +5,7 @@ Loading is split in two steps:
   2. `build_graph(base, cfg)`: apply the config (feature set, edge direction,
      ablations, temporal split, standardisation) and return a PyG `Data`.
 
-Only Elliptic is implemented so far; new datasets register a loader in
-`LOADERS` that returns the same `base` dict layout.
+New datasets register a loader in `LOADERS` returning the same `base` layout.
 """
 
 from __future__ import annotations
@@ -39,9 +38,7 @@ def _find(filename: str, data_root: str = "") -> str:
     raise FileNotFoundError(f"{filename} not found under {roots}")
 
 
-# ---------------------------------------------------------------------------
 # Elliptic
-# ---------------------------------------------------------------------------
 # elliptic_txs_features.csv (no header): txId, timestep, 93 local feats, 72 aggregated feats.
 # Weber et al. count the timestep as one of the 94 "local" features.
 ELLIPTIC_N_LOCAL = 93  # local features excluding the timestep column
@@ -109,11 +106,9 @@ def load_base(dataset: str, data_root: str = "") -> dict:
     return base
 
 
-# ---------------------------------------------------------------------------
 # Config -> PyG Data
-# ---------------------------------------------------------------------------
 def _shuffle_edges_within_timestep(edge_index: torch.Tensor, timestep: torch.Tensor, seed: int) -> torch.Tensor:
-    """Degree-preserving rewiring (A4): permute edge targets among edges of the
+    """Degree-preserving rewiring: permute edge targets among edges of the
     same timestep. Every node keeps its in- and out-degree; the wiring is random."""
     rng = np.random.default_rng(seed)
     src, dst = edge_index.numpy()
@@ -148,7 +143,7 @@ def build_graph(base: dict, cfg: Config) -> Data:
     y = base["y"]
     n = y.numel()
 
-    # ---- edges -------------------------------------------------------------
+    # edges
     edge_index = base["edge_index"]
     if cfg.graph == "shuffled":
         edge_index = _shuffle_edges_within_timestep(edge_index, timestep, seed=cfg.seeds[0])
@@ -170,14 +165,14 @@ def build_graph(base: dict, cfg: Config) -> Data:
     if cfg.edge_add > 0:  # robustness: random same-timestep edges for training and test
         edge_index = add_random_edges(edge_index, timestep, cfg.edge_add, seed=cfg.seeds[0])
 
-    # ---- masks -------------------------------------------------------------
+    # masks
     labeled = y >= 0
     train_nodes = _range_mask(timestep, cfg.train_start, cfg.train_end)
     train_mask = labeled & train_nodes
     val_mask = labeled & _range_mask(timestep, cfg.val_start, cfg.val_end)
     test_mask = labeled & _range_mask(timestep, cfg.test_start, cfg.test_end)
 
-    # ---- features ----------------------------------------------------------
+    # features
     x = node_features(base, cfg, edge_index, train_nodes)
 
     return Data(
@@ -192,9 +187,7 @@ def build_graph(base: dict, cfg: Config) -> Data:
     )
 
 
-# ---------------------------------------------------------------------------
 # Features (shared with the analyses, which re-run it with noise)
-# ---------------------------------------------------------------------------
 def node_features(
     base: dict,
     cfg: Config,
@@ -257,9 +250,7 @@ def node_features(
     return x.float()
 
 
-# ---------------------------------------------------------------------------
 # Graph perturbations (robustness). All take and return an undirected, coalesced edge_index.
-# ---------------------------------------------------------------------------
 def _undirected_pairs(edge_index: torch.Tensor) -> torch.Tensor:
     src, dst = edge_index
     return edge_index[:, src < dst]

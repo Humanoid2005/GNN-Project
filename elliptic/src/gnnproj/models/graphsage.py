@@ -7,18 +7,18 @@ and the GNN runs on the sampled subgraph only. The loss uses the batch nodes.
 Inference is exact: all neighbours, on the k-hop subgraph around the nodes being
 scored (no sampling noise in validation/test numbers).
 
-The sampler is implemented here (vectorised over a CSR of incoming edges) instead of
-PyG's NeighborLoader, which needs pyg-lib or torch-sparse; neither is installed on Kaggle.
+The sampler is our own (vectorised over a CSR of incoming edges): PyG's NeighborLoader
+needs pyg-lib or torch-sparse.
 
 model_kwargs:
     fanout        neighbours sampled per hop, e.g. [25, 10] (default, the paper's S1, S2).
                   Hop i uses fanout[i] (the last value repeats for deeper models).
                   [] = no sampling: full-batch training on the whole graph.
     batch_size    training nodes per step (default 1024)
-    aggr          "mean" (default) | "max" | "sum"                       (ablation C)
-    skip          "none" (default) | "res": identity residuals between hidden layers (base.check_skip)
-    norm          "none" (default) | "layer": LayerNorm after each hidden layer (base.make_norms)
-    root_weight   separate weight for the node's own features (default True; False = ablation C)
+    aggr          "mean" (default) | "max" | "sum"
+    skip          "none" (default) | "res": identity residuals between hidden layers
+    norm          "none" (default) | "layer": LayerNorm after each hidden layer
+    root_weight   separate weight for the node's own features (default True)
 """
 
 from __future__ import annotations
@@ -68,7 +68,6 @@ class GraphSAGE(BaseModel):
                 collect.append(x)
         return x
 
-    # -- preprocessing -------------------------------------------------------
     def prepare(self, data: Data, device: torch.device) -> None:
         n = data.num_nodes
         src, dst = data.edge_index
@@ -130,7 +129,6 @@ class GraphSAGE(BaseModel):
         local[nodes] = -1
         return nodes, ei
 
-    # -- training ------------------------------------------------------------
     def train_epoch(self, data, optimizer, loss_fn, device) -> float:
         self.train()
         if not self.fanout:  # full-batch
@@ -156,7 +154,6 @@ class GraphSAGE(BaseModel):
             count += len(seeds)
         return total / max(count, 1)
 
-    # -- inference -----------------------------------------------------------
     @torch.no_grad()
     def predict(self, data, device, idx=None) -> torch.Tensor:
         self.eval()

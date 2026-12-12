@@ -1,9 +1,9 @@
-"""Final + ablation table for one or more models, from fetched Kaggle results.
+"""Final + ablation table for one or more models, from the runs in results/runs.
 
     python scripts/ablation_table.py clustergcn
     python scripts/ablation_table.py pprgo clustergcn graphsage --csv results/analysis/ablations.csv
 
-Reads results/kaggle/elliptic_<model>_ablations<suffix>_j*/ (suffix defaults to _nocw,
+Reads results/runs/elliptic_<model>_ablations<suffix>_j*/ (suffix defaults to _nocw,
 the tuned setting for every GNN). Deltas are against the model's `final` run.
 """
 
@@ -29,9 +29,8 @@ def load(model: str, suffix: str) -> dict[str, dict]:
     pattern = os.path.join(
         ROOT,
         "results",
-        "kaggle",
+        "runs",
         f"elliptic_{model}_ablations{suffix}_j*",
-        "results",
         "elliptic",
         "*",
         model,

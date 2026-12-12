@@ -1,5 +1,3 @@
 # over-smoothing measurement: rerun of the 12-layer deep_* configs (LN, with/without residual) with --layer_stats true
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
 --model gatv2 --tag os_deep_res_ln_L12 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --num_layers 12 --layer_stats true --save_preds false --model_kwargs '{"fanout":[25,10],"batch_size":4096,"skip":"res","norm":"layer"}'
 --model graphsage --tag os_deep_res_ln_L12 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --num_layers 12 --layer_stats true --save_preds false --model_kwargs '{"fanout":[25,10],"batch_size":4096,"skip":"res","norm":"layer"}'

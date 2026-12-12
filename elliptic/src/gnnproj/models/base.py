@@ -60,9 +60,8 @@ SKIP_OPTIONS = ("none", "res")
 
 
 def check_skip(skip: str) -> str:
-    """`skip`: "none" (plain stack) | "res" (identity residual h + f(h) around every
-    hidden -> hidden layer). The first (in -> hidden) and last (hidden -> 2) layers change
-    width, so they never get a residual: with 2 layers "res" equals "none"."""
+    """ "none" | "res": identity residual around each hidden -> hidden layer.
+    With 2 layers there is no such layer, so "res" equals "none"."""
     if skip not in SKIP_OPTIONS:
         raise ValueError(f"unknown skip {skip!r}; use one of {SKIP_OPTIONS}")
     return skip
@@ -72,11 +71,8 @@ NORM_OPTIONS = ("none", "layer")
 
 
 def make_norms(norm: str, dim: int, count: int) -> nn.ModuleList:
-    """`norm`: "none" (default, the original models) | "layer": LayerNorm after every
-    hidden layer (conv/linear -> norm -> ReLU), never after the output layer.
-    LayerNorm (not BatchNorm) because it is per-node: no dependence on how a sampled
-    batch / cluster batch is composed, and no running statistics carried from training
-    timesteps to the (shifted) test timesteps."""
+    """ "none" | "layer": LayerNorm after every hidden layer (layer -> norm -> ReLU).
+    Per-node, so it does not depend on batch composition or carry statistics to test steps."""
     if norm not in NORM_OPTIONS:
         raise ValueError(f"unknown norm {norm!r}; use one of {NORM_OPTIONS}")
     make = (lambda: nn.LayerNorm(dim)) if norm == "layer" else nn.Identity

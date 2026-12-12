@@ -1,6 +1,4 @@
 # Cluster-GCN tuning stage 2 (hidden/dropout/lr), stage 1 picked diag_lambda=0, clusters_per_batch=4; class_weight false; selection on val 30-34 illicit F1
-# datasets: ellipticco/elliptic-data-set
-# gpu: false
 --model clustergcn --tag tune2_h64_d0.3_lr0.005 --seeds 0 1 2 --epochs 1000 --patience 100 --class_weight false --save_preds false --hidden 64 --dropout 0.3 --lr 0.005 --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4}'
 --model clustergcn --tag tune2_h128_d0.3_lr0.005 --seeds 0 1 2 --epochs 1000 --patience 100 --class_weight false --save_preds false --hidden 128 --dropout 0.3 --lr 0.005 --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4}'
 --model clustergcn --tag tune2_h256_d0.3_lr0.005 --seeds 0 1 2 --epochs 1000 --patience 100 --class_weight false --save_preds false --hidden 256 --dropout 0.3 --lr 0.005 --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4}'

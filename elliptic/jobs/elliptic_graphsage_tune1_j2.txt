@@ -1,6 +1,4 @@
 # GraphSAGE tuning stage 1 (sampling: fanout x batch size, + 3 layers), class_weight false (val prefers it); selection on val 30-34 illicit F1
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
 --model graphsage --tag tune1_f10-10_b1024 --seeds 0 1 2 --epochs 1000 --patience 100 --class_weight false --save_preds false --model_kwargs '{"fanout":[10,10],"batch_size":1024}'
 --model graphsage --tag tune1_f25-10_b256 --seeds 0 1 2 --epochs 1000 --patience 100 --class_weight false --save_preds false --model_kwargs '{"fanout":[25,10],"batch_size":256}'
 --model graphsage --tag tune1_f25-10_b4096 --seeds 0 1 2 --epochs 1000 --patience 100 --class_weight false --save_preds false --model_kwargs '{"fanout":[25,10],"batch_size":4096}'

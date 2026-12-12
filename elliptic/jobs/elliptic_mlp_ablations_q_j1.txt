@@ -1,7 +1,5 @@
 # mlp: final config + ablations (5 seeds each), part 1/2
 # tuned base: --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false model_kwargs={}
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
 --model mlp --tag final --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --save_embeddings true --model_kwargs '{}'
 --model mlp --tag abl_A2_constant_features --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --node_features constant --model_kwargs '{}'
 --model mlp --tag abl_B3_with_class_weight --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --class_weight true --model_kwargs '{}'

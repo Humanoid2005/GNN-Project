@@ -1,7 +1,5 @@
 # pprgo: final config + ablations (5 seeds each), part 2/2
 # tuned base: --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.5 --lr 0.01 --class_weight true model_kwargs={"alpha":0.5,"topk":16}
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
 --model pprgo --tag final_tuned_threshold --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.5 --lr 0.01 --class_weight true --tune_threshold true --model_kwargs '{"alpha":0.5,"topk":16}'
 --model pprgo --tag abl_A2_constant_features --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.5 --lr 0.01 --class_weight true --node_features constant --model_kwargs '{"alpha":0.5,"topk":16}'
 --model pprgo --tag abl_A4_shuffled_edges --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.5 --lr 0.01 --class_weight true --graph shuffled --model_kwargs '{"alpha":0.5,"topk":16}'

@@ -13,7 +13,7 @@ from dataclasses import asdict, dataclass, field, fields
 
 @dataclass
 class Config:
-    # ---- what to run -------------------------------------------------------
+    # what to run
     dataset: str = "elliptic"
     model: str = "mlp"  # mlp | rf | xgb | graphsage | clustergcn | pprgo | gatv2
     tag: str = "default"  # groups runs, e.g. "baseline", "abl_identity"
@@ -21,18 +21,18 @@ class Config:
     data_root: str = ""  # empty -> search /kaggle/input and ./data
     out_dir: str = "results"
 
-    # ---- data / ablation switches ------------------------------------------
-    features: str = "all"  # all (local+aggregated) | local          (B1)
+    # data / ablation switches
+    features: str = "all"  # all (local+aggregated) | local
     include_timestep: bool = False  # timestep column as a feature (off: it cannot generalise to unseen steps)
-    node_features: str = "real"  # real | constant | degree               (A2)
-    graph: str = "real"  # real | identity | shuffled             (A1, A4)
-    edge_direction: str = "undirected"  # undirected | in | out                  (B2)
+    node_features: str = "real"  # real | constant | degree
+    graph: str = "real"  # real | identity | shuffled
+    edge_direction: str = "undirected"  # undirected | in | out
     feature_transform: str = "standard"  # standard | quantile (rank -> normal, fit on train steps)
     edge_drop: float = 0.0  # robustness: drop this fraction of edges (training and test)
     edge_add: float = 0.0  # robustness: add this fraction of random same-timestep edges
     neighbour_features: int = 0  # append mean-of-neighbours features for 1..k hops (graph info for RF/XGB/MLP)
 
-    # temporal split (inclusive ranges). Shrink train_end for B4.
+    # temporal split (inclusive ranges)
     train_start: int = 1
     train_end: int = 29
     val_start: int = 30
@@ -41,7 +41,7 @@ class Config:
     test_end: int = 49
     shutdown_step: int = 43  # dark-market shutdown; test metrics are also split here
 
-    # ---- optimisation ------------------------------------------------------
+    # optimisation
     epochs: int = 2000
     patience: int = 200  # early stopping on the validation metric (in epochs)
     early_stopping: bool = True  # false: train all `epochs`, keep the final weights (retraining runs)
@@ -49,9 +49,9 @@ class Config:
     lr: float = 1e-2
     weight_decay: float = 5e-4
     hidden: int = 128
-    num_layers: int = 2  # (A3)
+    num_layers: int = 2
     dropout: float = 0.3
-    class_weight: bool = True  # inverse-frequency weighted loss        (B3)
+    class_weight: bool = True  # inverse-frequency weighted loss
     select_metric: str = "illicit_f1"  # validation metric for model selection
     tune_threshold: bool = False  # pick the decision threshold on val instead of 0.5
 
@@ -67,7 +67,7 @@ class Config:
     analysis: str = ""
     analysis_kwargs: dict = field(default_factory=dict)
 
-    # ---- bookkeeping -------------------------------------------------------
+    # bookkeeping
     save_preds: bool = True  # P(illicit) for labeled val/test nodes (error analysis)
     layer_stats: bool = False  # per-layer over-smoothing measures at init and after training
     save_embeddings: bool = False  # penultimate embeddings for labeled test nodes (t-SNE)

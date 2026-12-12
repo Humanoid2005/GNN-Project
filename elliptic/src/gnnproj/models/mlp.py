@@ -1,4 +1,4 @@
-"""Feature-only MLP baseline: the reference point for 'does the graph help?' (A1)."""
+"""Feature-only MLP baseline: the reference point for 'does the graph help?'"""
 
 from __future__ import annotations
 

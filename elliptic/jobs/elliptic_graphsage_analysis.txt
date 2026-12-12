@@ -1,6 +1,4 @@
 # graphsage: robustness + explainability on the tuned quantile model (3 seeds), plus train-and-test edge perturbations
-# datasets: ellipticco/elliptic-data-set
-# gpu: true
 --model graphsage --tag analysis --seeds 0 1 2 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --save_preds false --analysis all --analysis_kwargs '{"n_targets":200,"ig_steps":64,"gnnexplainer_nodes":60,"gnnexplainer_epochs":100}' --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
 --model graphsage --tag rob_train_edge_drop_0.25 --seeds 0 1 2 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --edge_drop 0.25 --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
 --model graphsage --tag rob_train_edge_drop_0.5 --seeds 0 1 2 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --edge_drop 0.5 --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
