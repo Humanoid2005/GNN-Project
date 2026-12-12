@@ -1,0 +1,7 @@
+# Retraining control: one model trained on 1-34 (all data before test), tested on 35-49 without retraining.
+# Separates "more training data" from "recent data" in the retraining experiment. Fixed epochs, as in retraining.
+# datasets: ellipticco/elliptic-data-set
+# gpu: false
+--model rf --tag fixed_1_34 --seeds 0 1 2 --class_weight true --train_end 34 --val_start 34 --val_end 34 --early_stopping false --model_kwargs '{}'
+--model mlp --tag fixed_1_34 --seeds 0 1 2 --class_weight false --train_end 34 --val_start 34 --val_end 34 --early_stopping false --epochs 900 --eval_every 50 --model_kwargs '{}'
+--model pprgo --tag fixed_1_34 --seeds 0 1 2 --hidden 128 --dropout 0.5 --lr 0.01 --class_weight false --train_end 34 --val_start 34 --val_end 34 --early_stopping false --epochs 700 --eval_every 50 --model_kwargs '{"alpha":0.5,"topk":16}'

@@ -1,0 +1,10 @@
+# graphsage: final config + ablations (5 seeds each), part 2/3
+# tuned base: --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false model_kwargs={"fanout":[25,10],"batch_size":4096}
+# datasets: ellipticco/elliptic-data-set
+# gpu: true
+--model graphsage --tag final_tuned_threshold --seeds 0 1 2 3 4 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --tune_threshold true --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model graphsage --tag abl_A2_degree_features --seeds 0 1 2 3 4 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --node_features degree --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model graphsage --tag abl_B2_edges_in --seeds 0 1 2 3 4 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --edge_direction in --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model graphsage --tag abl_B4_train_1_10 --seeds 0 1 2 3 4 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --train_end 10 --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model graphsage --tag abl_A3_layers_4 --seeds 0 1 2 3 4 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --num_layers 4 --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model graphsage --tag abl_C_aggr_max --seeds 0 1 2 3 4 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --model_kwargs '{"fanout":[25,10],"batch_size":4096,"aggr":"max"}'

@@ -1,0 +1,4 @@
+# over-smoothing measurement: rerun of the 12-layer deep_* configs (LN, with/without residual) with --layer_stats true
+# datasets: ellipticco/elliptic-data-set
+# gpu: false
+--model pprgo --tag os_deep_ln_L12 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.5 --lr 0.01 --class_weight true --num_layers 12 --layer_stats true --save_preds false --model_kwargs '{"alpha":0.5,"topk":16,"skip":"none","norm_layer":"layer"}'

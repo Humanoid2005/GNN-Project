@@ -1,0 +1,9 @@
+# pprgo: robustness + explainability on the tuned quantile model (3 seeds), plus train-and-test edge perturbations
+# datasets: ellipticco/elliptic-data-set
+# gpu: true
+--model pprgo --tag analysis --seeds 0 1 2 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.5 --lr 0.01 --class_weight true --save_preds false --analysis all --analysis_kwargs '{"n_targets":200,"ig_steps":64,"gnnexplainer_nodes":60,"gnnexplainer_epochs":100}' --model_kwargs '{"alpha":0.5,"topk":16}'
+--model pprgo --tag rob_train_edge_drop_0.25 --seeds 0 1 2 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.5 --lr 0.01 --class_weight true --edge_drop 0.25 --model_kwargs '{"alpha":0.5,"topk":16}'
+--model pprgo --tag rob_train_edge_drop_0.5 --seeds 0 1 2 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.5 --lr 0.01 --class_weight true --edge_drop 0.5 --model_kwargs '{"alpha":0.5,"topk":16}'
+--model pprgo --tag rob_train_edge_drop_0.75 --seeds 0 1 2 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.5 --lr 0.01 --class_weight true --edge_drop 0.75 --model_kwargs '{"alpha":0.5,"topk":16}'
+--model pprgo --tag rob_train_edge_add_0.5 --seeds 0 1 2 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.5 --lr 0.01 --class_weight true --edge_add 0.5 --model_kwargs '{"alpha":0.5,"topk":16}'
+--model pprgo --tag rob_train_edge_add_1.0 --seeds 0 1 2 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.5 --lr 0.01 --class_weight true --edge_add 1.0 --model_kwargs '{"alpha":0.5,"topk":16}'

@@ -1,0 +1,10 @@
+# depth x residual ablation (prof request): LayerNorm in ALL runs; skip=none vs res at 4/8/12 layers, plus 2-layer LN anchor. 5 seeds.
+# datasets: ellipticco/elliptic-data-set
+# gpu: false
+--model mlp --tag deep_res_ln_L12 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --num_layers 12 --model_kwargs '{"skip":"res","norm":"layer"}'
+--model mlp --tag deep_ln_L12 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --num_layers 12 --model_kwargs '{"skip":"none","norm":"layer"}'
+--model mlp --tag deep_res_ln_L8 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --num_layers 8 --model_kwargs '{"skip":"res","norm":"layer"}'
+--model mlp --tag deep_ln_L8 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --num_layers 8 --model_kwargs '{"skip":"none","norm":"layer"}'
+--model mlp --tag deep_res_ln_L4 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --num_layers 4 --model_kwargs '{"skip":"res","norm":"layer"}'
+--model mlp --tag deep_ln_L4 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --num_layers 4 --model_kwargs '{"skip":"none","norm":"layer"}'
+--model mlp --tag deep_ln_L2 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --num_layers 2 --model_kwargs '{"skip":"none","norm":"layer"}'

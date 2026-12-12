@@ -1,0 +1,10 @@
+# Versions used locally (Python 3.12). Kaggle kernels used their preinstalled torch + pip torch_geometric.
+torch>=2.2
+torch_geometric>=2.5
+numpy
+pandas
+scikit-learn
+scipy
+matplotlib
+pillow
+xgboost        # only for --model xgb / --stack xgb

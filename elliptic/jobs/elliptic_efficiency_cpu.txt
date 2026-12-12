@@ -1,0 +1,8 @@
+# Efficiency: all final configs on the same hardware (cpu), 3 seeds; timings are what matter here
+# datasets: ellipticco/elliptic-data-set
+# gpu: false
+--model rf --tag efficiency_cpu --seeds 0 1 2 --class_weight true --save_preds false
+--model mlp --tag efficiency_cpu --seeds 0 1 2 --class_weight false --save_preds false
+--model graphsage --tag efficiency_cpu --seeds 0 1 2 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --save_preds false --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model clustergcn --tag efficiency_cpu --seeds 0 1 2 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --save_preds false --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4}'
+--model pprgo --tag efficiency_cpu --seeds 0 1 2 --hidden 128 --dropout 0.5 --lr 0.01 --class_weight false --save_preds false --model_kwargs '{"alpha":0.5,"topk":16}'

@@ -1,0 +1,6 @@
+# First PPRGo run on Kaggle CPU + MLP baselines re-run with the current defaults (lr 1e-2, 2000 epochs, patience 200)
+# datasets: ellipticco/elliptic-data-set
+# gpu: false
+--model pprgo --tag pprgo_default --seeds 0 1 2
+--model mlp --tag baseline
+--model mlp --tag abl_local_features --features local

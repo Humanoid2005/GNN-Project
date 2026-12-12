@@ -1,0 +1,14 @@
+# graphsage: final config + ablations (5 seeds each), part 2/2
+# tuned base: --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false model_kwargs={"fanout":[25,10],"batch_size":4096}
+# datasets: ellipticco/elliptic-data-set
+# gpu: true
+--model graphsage --tag final_tuned_threshold --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --tune_threshold true --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model graphsage --tag abl_A2_constant_features --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --node_features constant --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model graphsage --tag abl_A4_shuffled_edges --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --graph shuffled --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model graphsage --tag abl_B2_edges_in --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --edge_direction in --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model graphsage --tag abl_B3_with_class_weight --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --class_weight true --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model graphsage --tag abl_B4_train_1_20 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --train_end 20 --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model graphsage --tag abl_A3_layers_1 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --num_layers 1 --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model graphsage --tag abl_A3_layers_8 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --num_layers 8 --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model graphsage --tag abl_C_aggr_max --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --model_kwargs '{"fanout":[25,10],"batch_size":4096,"aggr":"max"}'
+--model graphsage --tag abl_C_fanout_5_5 --seeds 0 1 2 3 4 --feature_transform quantile --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --model_kwargs '{"fanout":[5,5],"batch_size":4096}'

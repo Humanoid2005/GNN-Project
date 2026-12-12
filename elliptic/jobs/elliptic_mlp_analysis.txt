@@ -1,0 +1,5 @@
+# mlp: robustness + explainability on the tuned quantile model (3 seeds), plus train-and-test edge perturbations
+# datasets: ellipticco/elliptic-data-set
+# gpu: true
+--model mlp --tag analysis --seeds 0 1 2 --feature_transform quantile --epochs 2000 --patience 200 --hidden 64 --dropout 0.3 --lr 0.01 --class_weight false --save_preds false --analysis all --analysis_kwargs '{"n_targets":200,"ig_steps":64,"gnnexplainer_nodes":60,"gnnexplainer_epochs":100}' --model_kwargs '{}'
+--model rf --tag analysis --seeds 0 1 2 --class_weight true --save_preds false --analysis robustness,importance --model_kwargs '{}'

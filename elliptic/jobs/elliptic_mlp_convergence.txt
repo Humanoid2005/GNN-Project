@@ -1,0 +1,6 @@
+# MLP baseline was still improving at epoch 300 -> longer training / higher LR
+# datasets: ellipticco/elliptic-data-set
+--model mlp --tag mlp_lr1e-3_e3000 --lr 0.001 --epochs 3000 --patience 300
+--model mlp --tag mlp_lr1e-2_e3000 --lr 0.01  --epochs 3000 --patience 300
+--model mlp --tag mlp_lr1e-2_e3000_nocw --lr 0.01 --epochs 3000 --patience 300 --class_weight false
+--model mlp --tag mlp_lr1e-2_e3000_tunethr --lr 0.01 --epochs 3000 --patience 300 --tune_threshold true

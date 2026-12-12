@@ -1,0 +1,6 @@
+# PPRGo tuning stage 2 (MLP params), alpha=0.5 topk=16 fixed; selection on val 30-34 illicit F1
+# datasets: ellipticco/elliptic-data-set
+# gpu: false
+--model pprgo --tag tune2_h64_d0.3_lr0.001 --seeds 0 1 2 --hidden 64 --dropout 0.3 --lr 0.001 --save_preds false --model_kwargs '{"alpha":0.5,"topk":16}'
+--model pprgo --tag tune2_h128_d0.3_lr0.01 --seeds 0 1 2 --hidden 128 --dropout 0.3 --lr 0.01 --save_preds false --model_kwargs '{"alpha":0.5,"topk":16}'
+--model pprgo --tag tune2_h256_d0.1_lr0.001 --seeds 0 1 2 --hidden 256 --dropout 0.1 --lr 0.001 --save_preds false --model_kwargs '{"alpha":0.5,"topk":16}'

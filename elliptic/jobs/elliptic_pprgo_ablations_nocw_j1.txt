@@ -1,0 +1,8 @@
+# pprgo: final config + ablations (5 seeds each), part 1/5
+# tuned base: --hidden 128 --dropout 0.5 --lr 0.01 --class_weight false model_kwargs={"alpha":0.5,"topk":16}
+# datasets: ellipticco/elliptic-data-set
+# gpu: false
+--model pprgo --tag final --seeds 0 1 2 3 4 --hidden 128 --dropout 0.5 --lr 0.01 --class_weight false --save_embeddings true --model_kwargs '{"alpha":0.5,"topk":16}'
+--model pprgo --tag abl_A4_shuffled_edges --seeds 0 1 2 3 4 --hidden 128 --dropout 0.5 --lr 0.01 --class_weight false --graph shuffled --model_kwargs '{"alpha":0.5,"topk":16}'
+--model pprgo --tag abl_B4_train_1_10 --seeds 0 1 2 3 4 --hidden 128 --dropout 0.5 --lr 0.01 --class_weight false --train_end 10 --model_kwargs '{"alpha":0.5,"topk":16}'
+--model pprgo --tag abl_C_uniform_weights --seeds 0 1 2 3 4 --hidden 128 --dropout 0.5 --lr 0.01 --class_weight false --model_kwargs '{"alpha":0.5,"topk":16,"weights":"uniform"}'

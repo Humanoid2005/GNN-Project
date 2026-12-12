@@ -1,0 +1,6 @@
+# GATv2 first look (GraphSAGE's tuned settings, 4 heads): class weights off/on, and without the residual (self) connection; 3 seeds
+# datasets: ellipticco/elliptic-data-set
+# gpu: true
+--model gatv2 --tag gat_first_nocw --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --seeds 0 1 2 --class_weight false --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model gatv2 --tag gat_first_cw --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --seeds 0 1 2 --class_weight true --model_kwargs '{"fanout":[25,10],"batch_size":4096}'
+--model gatv2 --tag gat_first_nores --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --seeds 0 1 2 --class_weight false --model_kwargs '{"fanout":[25,10],"batch_size":4096,"residual":false}'

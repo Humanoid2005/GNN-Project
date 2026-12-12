@@ -1,0 +1,6 @@
+# Cluster-GCN first run on Kaggle CPU: timing + class weighting on vs off (3 seeds); defaults otherwise
+# (timestep clusters, 2 clusters/batch, diag_lambda 1.0, hidden 128, 2 layers, dropout 0.3, lr 0.01)
+# datasets: ellipticco/elliptic-data-set
+# gpu: false
+--model clustergcn --tag cgcn_default_cw --seeds 0 1 2 --epochs 1000 --patience 100
+--model clustergcn --tag cgcn_default_nocw --seeds 0 1 2 --epochs 1000 --patience 100 --class_weight false

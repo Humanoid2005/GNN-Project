@@ -1,0 +1,17 @@
+# Tree baselines: XGBoost grid (select on val), larger RF; 5 seeds, preds saved so the val-best config is the final
+# datasets: ellipticco/elliptic-data-set
+# gpu: true
+--model xgb --tag xgb_d4_lr0.03_cwtrue --class_weight true --model_kwargs '{"max_depth":4,"learning_rate":0.03,"n_estimators":1000}' --seeds 0 1 2 3 4
+--model xgb --tag xgb_d4_lr0.03_cwfalse --class_weight false --model_kwargs '{"max_depth":4,"learning_rate":0.03,"n_estimators":1000}' --seeds 0 1 2 3 4
+--model xgb --tag xgb_d4_lr0.1_cwtrue --class_weight true --model_kwargs '{"max_depth":4,"learning_rate":0.1,"n_estimators":300}' --seeds 0 1 2 3 4
+--model xgb --tag xgb_d4_lr0.1_cwfalse --class_weight false --model_kwargs '{"max_depth":4,"learning_rate":0.1,"n_estimators":300}' --seeds 0 1 2 3 4
+--model xgb --tag xgb_d6_lr0.03_cwtrue --class_weight true --model_kwargs '{"max_depth":6,"learning_rate":0.03,"n_estimators":1000}' --seeds 0 1 2 3 4
+--model xgb --tag xgb_d6_lr0.03_cwfalse --class_weight false --model_kwargs '{"max_depth":6,"learning_rate":0.03,"n_estimators":1000}' --seeds 0 1 2 3 4
+--model xgb --tag xgb_d6_lr0.1_cwtrue --class_weight true --model_kwargs '{"max_depth":6,"learning_rate":0.1,"n_estimators":300}' --seeds 0 1 2 3 4
+--model xgb --tag xgb_d6_lr0.1_cwfalse --class_weight false --model_kwargs '{"max_depth":6,"learning_rate":0.1,"n_estimators":300}' --seeds 0 1 2 3 4
+--model xgb --tag xgb_d8_lr0.03_cwtrue --class_weight true --model_kwargs '{"max_depth":8,"learning_rate":0.03,"n_estimators":1000}' --seeds 0 1 2 3 4
+--model xgb --tag xgb_d8_lr0.03_cwfalse --class_weight false --model_kwargs '{"max_depth":8,"learning_rate":0.03,"n_estimators":1000}' --seeds 0 1 2 3 4
+--model xgb --tag xgb_d8_lr0.1_cwtrue --class_weight true --model_kwargs '{"max_depth":8,"learning_rate":0.1,"n_estimators":300}' --seeds 0 1 2 3 4
+--model xgb --tag xgb_d8_lr0.1_cwfalse --class_weight false --model_kwargs '{"max_depth":8,"learning_rate":0.1,"n_estimators":300}' --seeds 0 1 2 3 4
+--model rf --tag rf_500_mf50 --class_weight true --model_kwargs '{"n_estimators":500,"max_features":50}' --seeds 0 1 2 3 4
+--model rf --tag rf_500_sqrt --class_weight true --model_kwargs '{"n_estimators":500,"max_features":"sqrt"}' --seeds 0 1 2 3 4

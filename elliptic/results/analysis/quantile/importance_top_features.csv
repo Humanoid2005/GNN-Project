@@ -1,0 +1,11 @@
+rf perm,rf MDI,mlp perm,mlp IG,pprgo perm,pprgo IG,clustergcn perm,clustergcn IG,graphsage perm,graphsage IG,gatv2 perm,gatv2 IG
+local_90,local_53,local_53,agg_8,local_5,local_14,local_89,local_18,local_89,local_14,local_89,local_5
+agg_69,local_55,local_5,local_5,local_14,local_5,local_91,agg_7,local_91,local_5,local_91,local_14
+local_55,local_41,local_14,local_14,local_90,agg_8,local_53,local_14,local_90,local_76,local_90,agg_8
+local_18,local_47,local_3,local_90,local_85,local_90,local_90,agg_51,local_3,local_18,agg_68,agg_10
+local_53,agg_7,local_85,agg_39,local_91,local_76,local_3,local_5,local_16,agg_51,local_16,agg_7
+agg_65,agg_10,local_90,local_76,local_53,agg_7,local_18,local_76,local_53,agg_7,local_3,local_18
+local_2,local_43,local_89,agg_61,local_3,agg_39,local_55,agg_10,agg_9,local_90,local_5,local_90
+agg_70,local_49,agg_70,agg_10,local_89,agg_10,local_16,local_53,local_14,agg_39,local_14,agg_51
+local_14,local_90,local_80,agg_49,local_83,agg_46,local_77,agg_45,local_46,local_2,local_85,agg_68
+local_59,agg_8,local_55,agg_7,agg_39,agg_45,local_14,local_55,local_55,local_53,agg_70,local_76

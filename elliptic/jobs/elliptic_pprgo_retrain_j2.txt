@@ -1,0 +1,8 @@
+# pprgo: retraining experiment (train 1..t-1, test t), part 2/3
+# datasets: ellipticco/elliptic-data-set
+# gpu: false
+--model pprgo --tag retrain_t36 --seeds 0 1 2 --hidden 128 --dropout 0.5 --lr 0.01 --class_weight false --train_end 35 --val_start 35 --val_end 35 --test_start 36 --test_end 36 --early_stopping false --epochs 700 --eval_every 50 --model_kwargs '{"alpha":0.5,"topk":16}'
+--model pprgo --tag retrain_t39 --seeds 0 1 2 --hidden 128 --dropout 0.5 --lr 0.01 --class_weight false --train_end 38 --val_start 38 --val_end 38 --test_start 39 --test_end 39 --early_stopping false --epochs 700 --eval_every 50 --model_kwargs '{"alpha":0.5,"topk":16}'
+--model pprgo --tag retrain_t42 --seeds 0 1 2 --hidden 128 --dropout 0.5 --lr 0.01 --class_weight false --train_end 41 --val_start 41 --val_end 41 --test_start 42 --test_end 42 --early_stopping false --epochs 700 --eval_every 50 --model_kwargs '{"alpha":0.5,"topk":16}'
+--model pprgo --tag retrain_t45 --seeds 0 1 2 --hidden 128 --dropout 0.5 --lr 0.01 --class_weight false --train_end 44 --val_start 44 --val_end 44 --test_start 45 --test_end 45 --early_stopping false --epochs 700 --eval_every 50 --model_kwargs '{"alpha":0.5,"topk":16}'
+--model pprgo --tag retrain_t48 --seeds 0 1 2 --hidden 128 --dropout 0.5 --lr 0.01 --class_weight false --train_end 47 --val_start 47 --val_end 47 --test_start 48 --test_end 48 --early_stopping false --epochs 700 --eval_every 50 --model_kwargs '{"alpha":0.5,"topk":16}'

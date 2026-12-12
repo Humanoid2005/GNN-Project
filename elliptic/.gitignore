@@ -1,0 +1,35 @@
+# environment / caches
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+
+# data: download from Kaggle (see README)
+data/
+
+# generated
+build/
+# raw per-run Kaggle outputs (~650 MB); summaries are in results/analysis
+results/kaggle/
+# presentation deck (built in Canva); its charts are in results/figures
+results/slides/
+runs.csv
+
+# report build artefacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.pdf
+report/*.bbl
+report/*.blg
+
+# course material and personal notes (not part of the code release)
+arch/
+results/elliptic_findings.pdf
+# deck builder tied to a local tool install
+scripts/build_slides.js
+
+# Report drafts and the Overleaf copy (the report lives on Overleaf)
+report_draft/
+results/GNN_Project_Report/
+results/GNN_Project_Report.zip

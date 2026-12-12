@@ -1,0 +1,7 @@
+# Baselines with class weighting off (matches the tuned PPRGo setting); 5 seeds each
+# datasets: ellipticco/elliptic-data-set
+# gpu: false
+--model rf  --tag baseline_nocw --class_weight false
+--model mlp --tag baseline_nocw --class_weight false
+--model rf  --tag abl_B1_local_features_nocw --class_weight false --features local
+--model mlp --tag abl_B1_local_features_nocw --class_weight false --features local

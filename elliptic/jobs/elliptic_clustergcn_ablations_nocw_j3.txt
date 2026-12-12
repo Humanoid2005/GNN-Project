@@ -1,0 +1,8 @@
+# clustergcn: final config + ablations (5 seeds each), part 3/5
+# tuned base: --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false model_kwargs={"diag_lambda":0.0,"clusters_per_batch":4}
+# datasets: ellipticco/elliptic-data-set
+# gpu: false
+--model clustergcn --tag abl_A1_identity_graph --seeds 0 1 2 3 4 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --graph identity --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4}'
+--model clustergcn --tag abl_B2_edges_in --seeds 0 1 2 3 4 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --edge_direction in --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4}'
+--model clustergcn --tag abl_A3_layers_1 --seeds 0 1 2 3 4 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --num_layers 1 --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4}'
+--model clustergcn --tag abl_C_random_partition --seeds 0 1 2 3 4 --epochs 1000 --patience 100 --hidden 64 --dropout 0.3 --lr 0.005 --class_weight false --model_kwargs '{"diag_lambda":0.0,"clusters_per_batch":4,"partition":"random"}'

@@ -1,0 +1,8 @@
+# Elliptic: feature-only baselines (reference points for every GNN result)
+# datasets: ellipticco/elliptic-data-set
+# gpu: true
+--model rf  --tag baseline
+--model mlp --tag baseline
+# B1 on the baselines: local features only (drops the 72 pre-aggregated neighbour features)
+--model rf  --tag abl_local_features --features local
+--model mlp --tag abl_local_features --features local
